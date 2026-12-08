@@ -24,7 +24,10 @@ class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCenterDele
     func applicationDidFinishLaunching(_ notification: Notification) {
         let center = UNUserNotificationCenter.current()
         center.delegate = self
-        center.requestAuthorization(options: [.alert, .sound]) { _, _ in
+        center.requestAuthorization(options: [.alert, .sound]) { granted, error in
+            if !granted || error != nil {
+                FileHandle.standardError.write(Data("notifier: authorization granted=\(granted) error=\(String(describing: error))\n".utf8))
+            }
             let content = UNMutableNotificationContent()
             content.title = self.title
             content.body = self.body
@@ -33,7 +36,10 @@ class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCenterDele
                 content: content,
                 trigger: nil
             )
-            center.add(request) { _ in
+            center.add(request) { error in
+                if let error = error {
+                    FileHandle.standardError.write(Data("notifier: add failed: \(error)\n".utf8))
+                }
                 DispatchQueue.main.asyncAfter(deadline: .now() + presentationDelay) {
                     NSApp.terminate(nil)
                 }
