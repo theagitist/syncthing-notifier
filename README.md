@@ -116,6 +116,11 @@ Notification permission entry can be cleared with
   `myID` from `/rest/system/status`.
 - If a remote is offline when you push changes, the notification fires when
   it next comes online and finishes pulling.
+- If the log shows notifications firing but no banners appear, check that
+  the app is still in the active Focus's allowed apps. With *Share across
+  devices* on, an iPhone can sync its own allowed-apps list to the Mac and
+  drop this Mac-only app from it. Errors from macOS (permission denied,
+  delivery failed) are written to the log.
 
 ## License
 

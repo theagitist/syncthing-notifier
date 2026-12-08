@@ -129,6 +129,13 @@ tccutil reset All "$(. ./config.env && echo "$BUNDLE_ID")"
   `notifier.py --test` or double-click the `.app` once.
 - If the daemon dies in a tight loop, `ThrottleInterval=10` in the launchd
   plist forces a 10-second floor between restarts.
+- Log says notifications fired but no banners: the Focus allowed-apps
+  list may have been overwritten by another device's list via *Share
+  across devices* (the iPhone has no copy of this app). Check
+  `~/Library/DoNotDisturb/DB/ModeConfigurationsSecure.json` for the
+  bundle id and re-add the app in System Settings > Focus. The helper app
+  prints authorization and delivery errors to stderr, so a missing banner
+  with no error in the log points at Focus, not permissions.
 - If you change `BUNDLE_ID` in `config.env`, you'll lose the existing
   notification permission entry and have to re-grant (see `tccutil`
   command above).
